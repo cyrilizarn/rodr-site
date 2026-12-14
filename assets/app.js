@@ -173,8 +173,17 @@
     } else document.querySelectorAll(".rv, .sec-head").forEach(el => el.classList.add("in"));
 
     // grain "boil" on the titles: reseed the noise a few times per second
+    // ~10 fps, like animated film grain; paused when the tab is hidden or the user prefers less motion.
+    // Only titles currently on screen are repainted, so the cost stays limited.
     const turb = document.querySelector("#grain-type feTurbulence");
-    if (false && turb) { let sd = 1; setInterval(() => { sd = (sd % 7) + 1; turb.setAttribute("seed", sd); }, 140); }
+    if (turb && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let sd = 1, timer = null;
+      const boil = () => { sd = (sd % 6) + 1; turb.setAttribute("seed", sd); };
+      const run = () => { if (!timer && !document.hidden) timer = setInterval(boil, 100); };
+      const stop = () => { clearInterval(timer); timer = null; };
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : run()));
+      run();
+    }
 
     // cursor trail made of grain, over the whole site
     if (false) {   // cursor trail disabled
