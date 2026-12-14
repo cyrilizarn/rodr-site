@@ -143,8 +143,8 @@
     </footer>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain-type" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="2" seed="1" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -1.8" result="holes"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -1.5" result="holes"/>
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></svg>
     <div class="preview" aria-hidden="true"></div>
