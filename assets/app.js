@@ -142,9 +142,9 @@
       <div class="foot-logo cond" aria-hidden="true">ROD-R</div>
     </footer>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain-type" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="1" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -2.2" result="holes"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="2" seed="1" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -1.8" result="holes"/>
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></svg>
     <div class="preview" aria-hidden="true"></div>
@@ -173,13 +173,13 @@
     } else document.querySelectorAll(".rv, .sec-head").forEach(el => el.classList.add("in"));
 
     // grain "boil" on the titles: reseed the noise a few times per second
-    // ~10 fps, like animated film grain; paused when the tab is hidden or the user prefers less motion.
+    // ~20 fps, like animated film grain; paused when the tab is hidden or the user prefers less motion.
     // Only titles currently on screen are repainted, so the cost stays limited.
     const turb = document.querySelector("#grain-type feTurbulence");
     if (turb && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let sd = 1, timer = null;
-      const boil = () => { sd = (sd % 6) + 1; turb.setAttribute("seed", sd); };
-      const run = () => { if (!timer && !document.hidden) timer = setInterval(boil, 100); };
+      const boil = () => { sd = (sd % 12) + 1; turb.setAttribute("seed", sd); };
+      const run = () => { if (!timer && !document.hidden) timer = setInterval(boil, 50); };
       const stop = () => { clearInterval(timer); timer = null; };
       document.addEventListener("visibilitychange", () => (document.hidden ? stop() : run()));
       run();
